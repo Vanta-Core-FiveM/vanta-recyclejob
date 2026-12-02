@@ -31,7 +31,7 @@ local Translations = {
         too_far_to_sell = "Du bist zu weit entfernt, um zu verkaufen",
     },
 }
-if GetConvar('qb_locale', 'en') == 'de' then
+if GetConvar('vanta_locale', GetConvar('qb_locale', 'en')) == 'de' then
     Lang = Locale:new({
         phrases = Translations,
         warnOnMissing = true,

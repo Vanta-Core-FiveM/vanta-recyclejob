@@ -32,9 +32,10 @@ local Translations = {
     },
 }
 
-if GetConvar('qb_locale', 'en') == 'es' then
-    Lang = Lang or Locale:new({
+if GetConvar('vanta_locale', GetConvar('qb_locale', 'en')) == 'es' then
+    Lang = Locale:new({
         phrases = Translations,
-        warnOnMissing = true
+        warnOnMissing = true,
+        fallbackLang = Lang,
     })
 end

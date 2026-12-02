@@ -1,0 +1,27 @@
+/* Sell counter. Components come from vanta.css. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+.is-hidden { display: none !important; }
+
+.ctr { position: fixed; right: 4vw; top: 50%; transform: translateY(-50%); animation: ctr-in 0.3s var(--v-ease) both; }
+.ctr__card { width: 380px; padding: 16px; background: rgba(8, 9, 12, 0.9); }
+.ctr__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.ctr__head h3 { margin: 4px 0 2px; font: 700 16px/1.1 var(--v-font); }
+.ctr__head p { margin: 0; font-size: 12.5px; color: var(--v-text-3); }
+.ctr__close { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 8px; background: rgba(255, 255, 255, 0.06); color: var(--v-text-2); cursor: pointer; font: 600 14px/1 var(--v-font); }
+.ctr__close:hover { color: var(--v-text); background: rgba(255, 255, 255, 0.12); }
+.ctr__list { display: grid; gap: 8px; max-height: 60vh; overflow: auto; }
+.ctr__row {
+    display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 10px;
+    padding: 10px; border-radius: 12px; background: var(--v-surface); box-shadow: 0 0 0 1px var(--v-border);
+}
+.ctr__art { width: 40px; height: 40px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); display: grid; place-items: center; overflow: hidden; }
+.ctr__art img { width: 34px; height: 34px; object-fit: contain; }
+.ctr__name strong { display: block; font: 600 14px/1.2 var(--v-font); }
+.ctr__name small { color: var(--v-text-3); font-size: 12px; }
+.ctr__name small b { color: var(--v-success); font-weight: 600; }
+.ctr__act { display: flex; gap: 6px; align-items: center; }
+.ctr__act .v-input { width: 64px; height: 32px; padding: 0 8px; text-align: right; }
+.ctr__act .v-btn { height: 32px; padding: 0 10px; }
+.ctr__empty { margin: 8px 0; color: var(--v-text-3); font: 500 13px var(--v-font); }
+
+@keyframes ctr-in { from { opacity: 0; transform: translate(12px, -50%); } to { opacity: 1; transform: translate(0, -50%); } }
