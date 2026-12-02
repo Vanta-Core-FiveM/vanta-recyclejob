@@ -245,7 +245,7 @@ check('no selling from across the map', call(2, 'vanta-recyclejob:server:Sell', 
 pos[2] = at(Config.SellPed, 1)
 local list = call(2, 'vanta-recyclejob:server:PriceList')
 check('the price list shows what you carry at the server\'s price', #list == 2 and list[1].name == 'metalscrap' and list[1].count == 12 and list[1].price == Config.Prices.metalscrap)
-for _, bad in ipairs({ -5, 0, 0.5, 'x', nil, 1 / 0 * 0 }) do
+for _, bad in ipairs({ -5, 0, 0.5, 2.5, 'x', nil, 1 / 0 * 0, 1 / 0 }) do
     now = now + 1000
     call(2, 'vanta-recyclejob:server:Sell', 'metalscrap', bad)
 end

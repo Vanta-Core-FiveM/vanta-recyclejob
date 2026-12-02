@@ -280,8 +280,8 @@ function R.Sell(src, item, amount)
     local _, Player = citizenid(src)
     if not Player or not Config.SellMaterials then return nil end
     if type(item) ~= 'string' or not Config.Prices[item] then return nil end
-    amount = math.floor(tonumber(amount) or 0)
-    if amount ~= amount or amount < 1 or amount > 100000 then return nil end -- NaN, zero, negative, absurd
+    amount = tonumber(amount)
+    if not amount or amount ~= math.floor(amount) or amount < 1 or amount > 100000 then return nil end -- whole numbers only (NaN fails too)
     if not near(src, Config.SellPed, Config.Reach.sell) then
         notify(src, 'error.too_far_to_sell', 'error')
         return nil
